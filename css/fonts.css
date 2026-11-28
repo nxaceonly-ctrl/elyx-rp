@@ -1,0 +1,24 @@
+/*
+<-------------------------------------------------------------------------------------->
+|                                                                                      |
+|   _____ _  __   ____  __     ELYX RP  -  Site des HUD  -  v1.0                       |
+|  | ____| | \ \ / /\ \/ /     --------------------------------------                  |
+|  |  _| | |  \ V /  \  /      Fichier : css/fonts.css                                 |
+|  | |___| |___| |   /  \      Rôle    : Polices                                       |
+|  |_____|_____|_|  /_/\_\                                                             |
+|                                                                                      |
+|  > Anton, Poppins et Caveat embarquées pour marcher hors ligne.                      |
+|                                                                                      |
+|  Propriété de ELYX & Seven  -  Tous droits réservés                                  |
+<-------------------------------------------------------------------------------------->
+*/
+
+/* Polices embarquées : le site et l'application marchent sans internet */
+
+@font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/anton-400.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/poppins-400.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/poppins-500.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/poppins-600.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/poppins-700.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 800; font-display: swap; src: url('../fonts/poppins-800.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/caveat-600.woff2') format('woff2'); }

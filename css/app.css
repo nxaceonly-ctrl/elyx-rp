@@ -1,0 +1,35 @@
+/*
+<-------------------------------------------------------------------------------------->
+|                                                                                      |
+|   _____ _  __   ____  __     ELYX RP  -  Site des HUD  -  v1.0                       |
+|  | ____| | \ \ / /\ \/ /     --------------------------------------                  |
+|  |  _| | |  \ V /  \  /      Fichier : css/app.css                                   |
+|  | |___| |___| |   /  \      Rôle    : Mode application                              |
+|  |_____|_____|_|  /_/\_\                                                             |
+|                                                                                      |
+|  > Barre de titre ELYX et décalages quand le site tourne dans l'appli.               |
+|                                                                                      |
+|  Propriété de ELYX & Seven  -  Tous droits réservés                                  |
+<-------------------------------------------------------------------------------------->
+*/
+
+/* ── Mode application de bureau (classe .is-app posée par preload.js) ── */
+
+.appbar { display: none; }
+
+html.is-app { --bar: 36px; }
+html.is-app .appbar { position: fixed; inset: 0 0 auto 0; z-index: 200; height: var(--bar); display: flex; align-items: center; gap: 8px; padding: 0 150px 0 12px; background: rgba(5, 3, 7, .92); border-bottom: 1px solid var(--line); -webkit-app-region: drag; user-select: none; }
+html.is-app .appbar .ab-logo { width: 26px; }
+html.is-app .appbar b { font: 400 15px/1 var(--f-title); letter-spacing: .05em; }
+html.is-app .appbar b span { color: var(--red); }
+html.is-app .appbar small { color: var(--mute); font-size: 12px; font-weight: 600; }
+
+/* Tout descend sous la barre de titre */
+html.is-app .screen, html.is-app .lb { top: var(--bar); }
+html.is-app #site { padding-top: var(--bar); }
+html.is-app .top { top: var(--bar); }
+html.is-app html { scroll-padding-top: calc(72px + var(--bar)); }
+
+/* Plein écran (F11) : plus de barre */
+html.is-app.is-full { --bar: 0px; }
+html.is-app.is-full .appbar { display: none; }

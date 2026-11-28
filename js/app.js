@@ -13,10 +13,13 @@
 <-------------------------------------------------------------------------------------->
 */
 
-// Chef d'orchestre : connexion → chargement → personnage → arrivée en ville → site.
+// Chef d'orchestre : intro → connexion → chargement → personnage → arrivée en ville → site.
 
 (async () => {
+    const ab = $('.appbar .ab-logo');
+    if (ab) ab.innerHTML = elyxMark('#e10600', 'ab');
     Boot.startSlides();
+    await Intro.play();
     await Boot.waitForConnect();
     await Boot.runLoader();
 
