@@ -18,7 +18,7 @@
 const Site = (() => {
     const VIEWS = [
         ['accueil', 'Accueil'], ['hud', 'HUD'], ['annonces', 'Annonces'], ['telephone', 'Téléphone'],
-        ['tablettes', 'Tablettes'], ['identite', 'Identité visuelle'], ['profil', 'Profil'],
+        ['tablettes', 'Tablettes'], ['identite', 'Identité visuelle'], ['staff', 'Staff'], ['profil', 'Profil'],
     ];
     const INFO = {
         hud: ['HUD en jeu', 'Inventaire, menu joueur F5 et notifications. Tout est faisable en NUI sur FiveM.'],
@@ -105,6 +105,7 @@ const Site = (() => {
         $$('.nav a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
         $$('.view:not(.on) video').forEach((v) => v.pause());
         if (cur === 'profil') profile();
+        if (cur === 'staff') Staff.mount(); else Staff.unmount();
         window.scrollTo({ top: 0 });
     }
 
