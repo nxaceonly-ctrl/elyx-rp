@@ -1,0 +1,72 @@
+/*
+<-------------------------------------------------------------------------------------->
+|                                                                                      |
+|   _____ _  __   ____  __     ELYX RP  -  Site des HUD  -  v1.0                       |
+|  | ____| | \ \ / /\ \/ /     --------------------------------------                  |
+|  |  _| | |  \ V /  \  /      Fichier : css/creator.css                               |
+|  | |___| |___| |   /  \      Rôle    : Création du personnage                        |
+|  |_____|_____|_|  /_/\_\                                                             |
+|                                                                                      |
+|  > Formulaire d'identité, aperçu de la carte, écran de retour.                       |
+|                                                                                      |
+|  Propriété de ELYX & Seven  -  Tous droits réservés                                  |
+<-------------------------------------------------------------------------------------->
+*/
+
+/* ── Création du personnage (HUD de fin de chargement) ── */
+
+#creator { overflow-y: auto; padding: clamp(16px, 3vw, 40px); align-content: center; }
+.cr-wrap { width: min(1180px, 100%); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(18px, 3vw, 40px); align-items: center; animation: fadeUp .9s ease both; }
+.cr-panel { padding: 24px; }
+.cr-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.cr-head .logo { width: 46px; }
+.cr-head h2 { margin: 0; font: 400 34px/1 var(--f-title); letter-spacing: .02em; }
+.cr-sub { margin: 6px 0 18px; color: var(--mute); font-size: 15px; }
+
+.cr-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fld { display: grid; gap: 6px; }
+.fld.full { grid-column: 1 / -1; }
+.fld label, .fld .flab { font-size: 13px; font-weight: 600; color: var(--mute); }
+.fld input, .fld select { width: 100%; min-height: 46px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0, 0, 0, .35); font-size: 16px; transition: border-color .2s, background .2s; }
+.fld input:focus, .fld select:focus { outline: none; border-color: var(--red); background: rgba(0, 0, 0, .5); }
+.fld input.err { border-color: #ff5a5a; animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.fld select option { background: #140d16; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, .3); }
+.seg button { min-height: 40px; border: 0; border-radius: 8px; background: transparent; font-weight: 600; color: var(--mute); }
+.seg button.on { background: var(--red); color: #fff; }
+.range { display: flex; align-items: center; gap: 12px; }
+.range input { flex: 1; accent-color: var(--red); min-height: 0; padding: 0; border: 0; background: none; }
+.range b { min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+.chk { display: flex; flex-wrap: wrap; gap: 8px; }
+.chk label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0, 0, 0, .3); color: var(--ink); font-weight: 600; cursor: pointer; }
+.chk input { accent-color: var(--red); width: 18px; height: 18px; }
+.photo-in { display: flex; align-items: center; gap: 12px; }
+.photo-in .pv { width: 52px; height: 52px; border-radius: 12px; background: rgba(255, 255, 255, .08) center/cover; border: 1px solid var(--line); flex: none; }
+.photo-in .btn { min-height: 44px; font-size: 14px; }
+.cr-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.cr-actions .btn { flex: 1; }
+.cr-err { min-height: 20px; margin-top: 8px; color: #ff7a7a; font-size: 14px; }
+
+.cr-preview { display: grid; gap: 14px; justify-items: center; }
+.cr-preview .lbl { font: 400 18px var(--f-title); letter-spacing: .06em; color: var(--mute); }
+
+/* Retour d'un personnage existant */
+.cr-back { padding: 28px; text-align: center; display: grid; gap: 14px; justify-items: center; max-width: 520px; margin: 0 auto; animation: fadeUp .9s ease both; }
+.cr-back .av { width: 96px; height: 96px; border-radius: 50%; background: rgba(255, 255, 255, .1) center/cover; border: 3px solid var(--red); display: grid; place-items: center; font: 400 38px var(--f-title); }
+.cr-back h2 { margin: 0; font: 400 40px/1.05 var(--f-title); }
+.cr-back p { margin: 0; color: var(--mute); }
+.cr-back .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* Arrivée en ville */
+#arrive { place-items: center; text-align: center; z-index: 12; pointer-events: none; }
+#arrive h2 { margin: 0; font: 400 clamp(40px, 8vw, 90px)/1 var(--f-title); animation: fadeUp .8s ease both; }
+#arrive p { color: var(--mute); animation: fadeUp .8s .2s ease both; }
+
+@media (max-width: 900px) {
+    .cr-wrap { grid-template-columns: minmax(0, 1fr); }
+    .cr-preview { order: -1; }
+}
+@media (max-width: 420px) {
+    .cr-form { grid-template-columns: minmax(0, 1fr); }
+}

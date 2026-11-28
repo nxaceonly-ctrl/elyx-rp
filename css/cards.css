@@ -1,0 +1,56 @@
+/*
+<-------------------------------------------------------------------------------------->
+|                                                                                      |
+|   _____ _  __   ____  __     ELYX RP  -  Site des HUD  -  v1.0                       |
+|  | ____| | \ \ / /\ \/ /     --------------------------------------                  |
+|  |  _| | |  \ V /  \  /      Fichier : css/cards.css                                 |
+|  | |___| |___| |   /  \      Rôle    : Papiers officiels                             |
+|  |_____|_____|_|  /_/\_\                                                             |
+|                                                                                      |
+|  > Carte d'identité et permis à l'échelle de leur conteneur.                         |
+|                                                                                      |
+|  Propriété de ELYX & Seven  -  Tous droits réservés                                  |
+<-------------------------------------------------------------------------------------->
+*/
+
+/* ── Carte d'identité & permis de conduire (rendu à l'échelle du conteneur) ── */
+
+.idbox { width: min(100%, 560px); container-type: inline-size; perspective: 1400px; }
+.idcard { --u: calc(100cqw / 642); position: relative; width: 100%; aspect-ratio: 642 / 405; border-radius: calc(26 * var(--u)); overflow: hidden; color: #1c1626; transform-style: preserve-3d; transition: transform .25s ease-out; box-shadow: 0 30px 70px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .4) inset; font-family: var(--f-body); }
+.idcard.id { --acc: #c2185b; background: linear-gradient(135deg, #ffe9d6 0%, #ffd1e3 50%, #cdeffd 100%); }
+.idcard.pc { --acc: #1d4ed8; background: linear-gradient(135deg, #d7f5ff 0%, #e3dcff 50%, #ffe3c9 100%); }
+.idcard .guil { position: absolute; inset: 0; opacity: .18; background: repeating-radial-gradient(circle at 75% 60%, transparent 0 calc(7 * var(--u)), rgba(120, 60, 140, .5) calc(7 * var(--u)) calc(8 * var(--u))); }
+.idcard .wm { position: absolute; right: calc(-80 * var(--u)); top: calc(-80 * var(--u)); width: calc(280 * var(--u)); height: calc(280 * var(--u)); border-radius: 50%; background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--acc) 22%, transparent) 0 calc(9 * var(--u)), transparent calc(9 * var(--u)) calc(15 * var(--u))); }
+.idcard .head { position: absolute; left: calc(26 * var(--u)); right: calc(26 * var(--u)); top: calc(20 * var(--u)); display: flex; align-items: center; gap: calc(12 * var(--u)); color: var(--acc); }
+.idcard .seal { width: calc(46 * var(--u)); height: calc(46 * var(--u)); border-radius: 50%; display: grid; place-items: center; border: calc(2 * var(--u)) solid currentColor; flex: none; }
+.idcard .seal svg { width: calc(26 * var(--u)); fill: currentColor; }
+.idcard .st { font-size: calc(11 * var(--u)); font-weight: 800; letter-spacing: .3em; }
+.idcard .ti { font-size: calc(21 * var(--u)); font-weight: 800; color: #1c1626; line-height: 1.2; }
+.idcard .num { margin-left: auto; text-align: right; }
+.idcard .num small { display: block; font-size: calc(9 * var(--u)); font-weight: 700; letter-spacing: .14em; color: #8a5f94; }
+.idcard .num b { font-family: ui-monospace, Menlo, monospace; font-size: calc(15 * var(--u)); color: #1c1626; }
+.idcard .photo { position: absolute; left: calc(26 * var(--u)); top: calc(92 * var(--u)); width: calc(150 * var(--u)); height: calc(190 * var(--u)); border-radius: calc(14 * var(--u)); overflow: hidden; background: linear-gradient(180deg, #d9d2e2, #a99cbc) center/cover; display: grid; place-items: end center; box-shadow: 0 0 0 calc(3 * var(--u)) rgba(255, 255, 255, .6); }
+.idcard .photo svg { width: calc(140 * var(--u)); fill: #7b6e92; margin-bottom: calc(-12 * var(--u)); }
+.idcard .photo.has svg { display: none; }
+.idcard .ghost { position: absolute; right: calc(26 * var(--u)); top: calc(150 * var(--u)); width: calc(66 * var(--u)); height: calc(84 * var(--u)); border-radius: calc(8 * var(--u)); opacity: .28; background: rgba(120, 90, 160, .3) center/cover; filter: grayscale(1); display: grid; place-items: end center; overflow: hidden; }
+.idcard .ghost svg { width: calc(62 * var(--u)); fill: #5a4a72; margin-bottom: calc(-6 * var(--u)); }
+.idcard .ghost.has svg { display: none; }
+.idcard .fields { position: absolute; left: calc(196 * var(--u)); top: calc(92 * var(--u)); right: calc(110 * var(--u)); display: grid; grid-template-columns: 1fr 1fr; gap: calc(9 * var(--u)) calc(18 * var(--u)); }
+.idcard .f small { display: block; font-size: calc(9.5 * var(--u)); font-weight: 700; letter-spacing: .14em; color: #8a5f94; }
+.idcard .f b { display: block; font-size: calc(16 * var(--u)); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idcard .sig { position: absolute; left: calc(30 * var(--u)); top: calc(296 * var(--u)); font-family: 'Caveat', 'Brush Script MT', cursive; font-size: calc(26 * var(--u)); color: #2a2040; }
+.idcard .mrz { position: absolute; left: 0; right: 0; bottom: 0; height: calc(74 * var(--u)); padding: calc(12 * var(--u)) calc(26 * var(--u)); font-family: ui-monospace, Menlo, monospace; font-size: calc(14 * var(--u)); letter-spacing: .12em; line-height: 1.5; background: rgba(255, 255, 255, .55); color: #2a2040; white-space: nowrap; overflow: hidden; }
+.idcard .holo { position: absolute; right: calc(30 * var(--u)); bottom: calc(90 * var(--u)); width: calc(64 * var(--u)); height: calc(64 * var(--u)); border-radius: 50%; background: conic-gradient(from var(--h, 0deg), #ff9ad5, #ffd79a, #b8ffd9, #9ad0ff, #c7a6ff, #ff9ad5); opacity: .85; display: grid; place-items: center; animation: holo 6s linear infinite; }
+.idcard .holo svg { width: calc(34 * var(--u)); fill: rgba(255, 255, 255, .85); }
+@property --h { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes holo { to { --h: 360deg; } }
+.idcard .sheen { position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .55) 47%, rgba(190, 240, 255, .4) 50%, rgba(255, 180, 220, .3) 53%, transparent 60%); mix-blend-mode: overlay; pointer-events: none; transform: translate(var(--sx, 0%), var(--sy, 0%)); transition: transform .25s ease-out; }
+.idcard .cats { position: absolute; left: calc(196 * var(--u)); top: calc(204 * var(--u)); display: flex; gap: calc(8 * var(--u)); }
+.idcard .cat { width: calc(58 * var(--u)); padding: calc(6 * var(--u)) 0; border-radius: calc(10 * var(--u)); text-align: center; font: 400 calc(20 * var(--u))/1.1 var(--f-title); border: calc(2 * var(--u)) solid rgba(40, 30, 60, .25); color: rgba(40, 30, 60, .35); }
+.idcard .cat.on { background: #1c1626; color: #fff; border-color: #1c1626; }
+.idcard .cat small { display: block; font: 700 calc(7.5 * var(--u)) var(--f-body); letter-spacing: .06em; }
+.idcard .pts { position: absolute; right: calc(26 * var(--u)); top: calc(92 * var(--u)); width: calc(84 * var(--u)); padding: calc(8 * var(--u)); border-radius: calc(12 * var(--u)); background: rgba(28, 22, 38, .9); color: #fff; text-align: center; }
+.idcard .pts small { display: block; font-size: calc(8.5 * var(--u)); letter-spacing: .14em; font-weight: 700; color: #ffb347; }
+.idcard .pts b { display: block; font: 400 calc(30 * var(--u))/1.1 var(--f-title); }
+.idcard .none { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20, 14, 24, .55); backdrop-filter: blur(3px); color: #fff; font: 400 calc(30 * var(--u)) var(--f-title); letter-spacing: .04em; text-align: center; }
+.idcard .none small { display: block; font: 500 calc(14 * var(--u)) var(--f-body); letter-spacing: 0; opacity: .8; }

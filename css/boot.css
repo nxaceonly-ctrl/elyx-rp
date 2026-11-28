@@ -1,0 +1,80 @@
+/*
+<-------------------------------------------------------------------------------------->
+|                                                                                      |
+|   _____ _  __   ____  __     ELYX RP  -  Site des HUD  -  v1.0                       |
+|  | ____| | \ \ / /\ \/ /     --------------------------------------                  |
+|  |  _| | |  \ V /  \  /      Fichier : css/boot.css                                  |
+|  | |___| |___| |   /  \      Rôle    : Connexion & chargement                        |
+|  |_____|_____|_|  /_/\_\                                                             |
+|                                                                                      |
+|  > Écran « Se connecter », écran de chargement, barre, lecteur.                      |
+|                                                                                      |
+|  Propriété de ELYX & Seven  -  Tous droits réservés                                  |
+<-------------------------------------------------------------------------------------->
+*/
+
+/* ── Écran « Se connecter » + écran de chargement façon FiveM ── */
+
+.screen { position: fixed; inset: 0; z-index: 10; display: grid; }
+.screen.leave { animation: screenOut .9s ease forwards; }
+@keyframes screenOut { to { opacity: 0; transform: scale(1.04); filter: blur(10px); visibility: hidden; } }
+
+/* Écran de connexion */
+#start { place-items: center; text-align: center; padding: 24px; cursor: pointer; }
+#start .inner { animation: fadeUp 1s ease both; display: grid; justify-items: center; gap: 18px; }
+#start .logo { width: clamp(120px, 22vw, 200px); filter: drop-shadow(0 0 30px rgba(225, 6, 0, .45)); }
+#start h1 { margin: 0; font: 400 clamp(48px, 10vw, 110px)/1 var(--f-title); letter-spacing: .02em; }
+#start h1 span { color: var(--red); }
+.servercard { display: flex; align-items: center; gap: 14px; padding: 12px 18px; text-align: left; }
+.servercard .dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 12px #22c55e; animation: pulse 1.6s infinite; }
+.servercard b { display: block; font-size: 15px; }
+.servercard small { color: var(--mute); font-size: 13px; }
+#start .hint { margin-top: 8px; font-size: 15px; color: var(--mute); animation: pulse 2s infinite; }
+
+/* Écran de chargement */
+#loader { grid-template-rows: auto 1fr auto; padding: clamp(18px, 3vw, 40px); }
+.ld-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.ld-brand { display: flex; align-items: center; gap: 14px; }
+.ld-brand .logo { width: 64px; }
+.ld-brand b { font: 400 30px/1 var(--f-title); letter-spacing: .03em; }
+.ld-brand b span { color: var(--red); }
+.ld-brand small { display: block; color: var(--mute); font-size: 13px; }
+
+.player { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; }
+.player .eq { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
+.player .eq i { width: 4px; border-radius: 2px; background: var(--red); animation: eq 1s ease-in-out infinite; }
+.player .eq i:nth-child(2) { animation-delay: -.3s; } .player .eq i:nth-child(3) { animation-delay: -.6s; } .player .eq i:nth-child(4) { animation-delay: -.15s; }
+.player.paused .eq i { animation-play-state: paused; }
+@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 22px; } }
+.player .t b { display: block; font-size: 14px; line-height: 1.2; }
+.player .t small { color: var(--mute); font-size: 12px; }
+.player button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); display: grid; place-items: center; }
+.player button svg { width: 18px; fill: currentColor; }
+.player input[type=range] { width: 90px; accent-color: var(--red); }
+
+.ld-mid { display: grid; place-items: center; text-align: center; }
+.ld-title { animation: fadeUp 1.2s ease both; }
+.ld-title .logo { width: clamp(110px, 16vw, 170px); margin: 0 auto 10px; filter: drop-shadow(0 0 40px rgba(225, 6, 0, .5)); }
+.ld-title h2 { margin: 0; font: 400 clamp(44px, 9vw, 104px)/.95 var(--f-title); letter-spacing: .02em; text-shadow: 0 10px 40px rgba(0, 0, 0, .6); }
+.ld-title h2 span { color: var(--red); }
+.ld-title p { margin: 10px 0 0; color: var(--mute); font-size: clamp(15px, 2vw, 18px); }
+.ld-tip { margin-top: 26px; max-width: 560px; padding: 14px 18px; text-align: left; display: flex; gap: 12px; align-items: flex-start; }
+.ld-tip .tg { flex: none; font: 400 14px/1.6 var(--f-title); letter-spacing: .08em; color: var(--sun); }
+.ld-tip p { margin: 0; font-size: 15px; transition: opacity .4s; }
+
+.ld-bot { display: grid; gap: 10px; }
+.ld-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.ld-step { font-size: 15px; }
+.ld-step small { display: block; color: var(--mute); font-size: 13px; font-family: ui-monospace, Menlo, monospace; }
+.ld-pct { font: 400 clamp(46px, 8vw, 84px)/.9 var(--f-title); font-variant-numeric: tabular-nums; }
+.ld-pct span { font-size: .45em; color: var(--red); margin-left: 4px; }
+.pbar { position: relative; height: 8px; border-radius: 8px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.pbar i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 8px; background: linear-gradient(90deg, #8f0400, var(--red), #ff6a3d); box-shadow: 0 0 20px rgba(225, 6, 0, .7); }
+.pbar i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); animation: sweep 1.4s linear infinite; }
+@keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.ld-meta { display: flex; justify-content: space-between; color: var(--mute); font-size: 13px; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 600px) {
+    .player input[type=range] { display: none; }
+    .ld-tip { margin-top: 18px; }
+}
